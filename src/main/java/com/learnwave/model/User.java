@@ -3,9 +3,10 @@ package com.learnwave.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "users")
+@Table(name = "usuarios")
 @Data
 @NoArgsConstructor
 public class User {
@@ -14,22 +15,52 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
+    private String nome;
+
     @Column(unique = true, nullable = false)
     private String email;
 
     @Column(nullable = false)
-    private String password;
+    private String senha;
 
-    @Column(nullable = false)
-    private String name;
-
+    @Column(name = "tipo_usuario", nullable = false)
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Role role;
+    private Role tipoUsuario;
 
-    private String avatar;
+    private String cpf;
+    private String telefone;
+    private String escola;
+
+    @Column(name = "documento_url")
+    private String documentoUrl;
+
+    @Column(name = "status_verificacao")
+    private String statusVerificacao;
+
+    @Column(name = "area_ensino")
+    private String areaEnsino;
+
+    private String formacao;
+    private String experiencia;
+    private String status;
+    private String bio;
+
+    @Column(name = "fotoPerfil")
+    private String fotoPerfil;
+
+    @Column(name = "data_criacao")
+    private LocalDateTime dataCriacao;
+
+    @Column(name = "data_atualizacao")
+    private LocalDateTime dataAtualizacao;
 
     public enum Role {
-        professor, aluno
+        ALUNO, PROFESSOR, ADMIN
     }
+
+    // compatibilidade com código existente que usa .getName() e .getPassword()
+    public String getName()     { return nome; }
+    public String getPassword() { return senha; }
+    public Role   getRole()     { return tipoUsuario; }
 }

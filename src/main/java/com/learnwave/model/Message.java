@@ -16,13 +16,16 @@ public class Message {
     private Long id;
 
     @ManyToOne
+    @JoinColumn(name = "conversation_id")
     private Conversation conversation;
 
     @ManyToOne
+    @JoinColumn(name = "sender_id")
     private User sender;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false, columnDefinition = "nvarchar(max)")
     private String text;
 
+    @Column(name = "sent_at")
     private LocalDateTime sentAt = LocalDateTime.now();
 }

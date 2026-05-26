@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -21,14 +23,14 @@ public class AuthService {
         User user = userRepo.findByEmail(req.getEmail())
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
-        if (!encoder.matches(req.getPassword(), user.getPassword()))
+        if (!encoder.matches(req.getPassword(), user.getSenha()))
             throw new RuntimeException("Senha incorreta");
 
-        if (!user.getRole().name().equals(req.getRole()))
+        if (!user.getTipoUsuario().name().equalsIgnoreCase(req.getRole()))
             throw new RuntimeException("Perfil incorreto para este usuário");
 
         String token = jwtUtil.generate(user.getEmail());
-        return new LoginResponse(token, user.getId(), user.getName(), user.getRole().name(), user.getAvatar());
+        return new LoginResponse(token, user.getId(), user.getNome(), user.getTipoUsuario().name(), user.getFotoPerfil());
     }
 
     public LoginResponse register(String email, String password, String name, String role, String avatar) {
@@ -37,13 +39,16 @@ public class AuthService {
 
         User user = new User();
         user.setEmail(email);
-        user.setPassword(encoder.encode(password));
-        user.setName(name);
-        user.setRole(User.Role.valueOf(role));
-        user.setAvatar(avatar != null ? avatar : name.substring(0, Math.min(2, name.length())).toUpperCase());
+        user.setSenha(encoder.encode(password));
+        user.setNome(name);
+        user.setTipoUsuario(User.Role.valueOf(role.toUpperCase()));
+        user.setFotoPerfil(avatar);
+        user.setStatus("ativo");
+        user.setStatusVerificacao("PENDENTE");
+        user.setDataCriacao(LocalDateTime.now());
         userRepo.save(user);
 
         String token = jwtUtil.generate(user.getEmail());
-        return new LoginResponse(token, user.getId(), user.getName(), user.getRole().name(), user.getAvatar());
+        return new LoginResponse(token, user.getId(), user.getNome(), user.getTipoUsuario().name(), user.getFotoPerfil());
     }
 }

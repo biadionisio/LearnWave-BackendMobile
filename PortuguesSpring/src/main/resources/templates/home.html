@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Assistente de Português</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="mobile-frame">
+  <div class="screen">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+
+    <div class="hero-card fade-up">
+      <div class="hero-emoji">📚</div>
+
+      <h1 class="hero-title">
+        <span style="color:var(--green)">Português</span><br/>
+        <span style="font-family:'Caveat',cursive;font-size:28px;color:var(--blue)">do 6º ao 9º ano</span>
+      </h1>
+
+      <p class="hero-sub">
+        Tire dúvidas, envie atividades e converse direto com seu professor!
+      </p>
+
+      <div class="btn-group">
+        <a th:href="@{/perfil}" class="btn btn-green">🚀 Entrar</a>
+        <a th:href="@{/sobre}"  class="btn btn-blue" >ℹ️ Sobre nós</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

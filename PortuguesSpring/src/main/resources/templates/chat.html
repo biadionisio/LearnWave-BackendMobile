@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chat – Assistente de Português</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div class="chat-wrapper">
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <div class="chat-header"
+       th:style="'background:' + (${user.role == 'professor'} ? 'var(--purple)' : 'var(--blue)')">
+
+    <div class="chat-header-info">
+      <span class="chat-header-avatar" th:text="${user.avatar}">🧒</span>
+      <div>
+        <div class="chat-header-name"  th:text="${user.nome}">Usuário</div>
+        <div class="chat-header-sub"
+             th:text="${user.role == 'professor'} ? 'Professor(a)' : ${user.turma}">
+          Turma
+        </div>
+      </div>
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="logout-btn">Sair</button>
+    </form>
+  </div>
+
+  <!-- ── Mensagens ─────────────────────────────────────── -->
+  <div class="msg-area" id="msgArea">
+
+    <th:block th:each="msg : ${messages}">
+
+      <!-- System -->
+      <div class="system-msg" th:if="${msg.from.name() == 'SYSTEM'}" th:text="${msg.text}"></div>
+
+      <!-- Me -->
+      <div class="msg-row me" th:if="${msg.from.name() == 'ME'}">
+        <div class="bubble me"
+             th:style="'background:' + (${user.role == 'professor'} ? 'var(--purple)' : 'var(--blue)')">
+          <div th:text="${msg.text}"></div>
+          <div class="bubble-time" th:text="${msg.time}"></div>
+        </div>
+      </div>
+
+      <!-- Other -->
+      <div class="msg-row other" th:if="${msg.from.name() == 'OTHER'}">
+        <div class="bubble other">
+          <div th:text="${msg.text}"></div>
+          <div class="bubble-time" th:text="${msg.time}"></div>
+        </div>
+      </div>
+
+    </th:block>
+  </div>
+
+  <!-- ── Input bar ─────────────────────────────────────── -->
+  <form th:action="@{/chat/send}" method="post" class="input-bar">
+    <input class="chat-input"
+           type="text"
+           name="text"
+           placeholder="Digite sua mensagem…"
+           autocomplete="off"
+           required/>
+
+    <button type="submit" class="send-btn"
+            th:style="'background:' + (${user.role == 'professor'} ? 'var(--purple)' : 'var(--blue)')">
+      ➤
+    </button>
+  </form>
+</div>
+
+<!-- Auto-scroll para o fim ──────────────────────────────── -->
+<script>
+  const area = document.getElementById('msgArea');
+  if (area) area.scrollTop = area.scrollHeight;
+</script>
+
+</body>
+</html>

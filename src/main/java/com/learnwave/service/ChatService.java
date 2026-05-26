@@ -20,7 +20,7 @@ public class ChatService {
     private final UserRepository userRepo;
 
     public List<Conversation> getConversations(User user) {
-        if (user.getRole() == User.Role.professor)
+        if (user.getTipoUsuario() == User.Role.PROFESSOR)
             return convRepo.findByProfessor(user);
         return convRepo.findByAluno(user);
     }
@@ -51,6 +51,6 @@ public class ChatService {
     }
 
     public List<User> listByRole(User.Role role) {
-        return userRepo.findByRole(role);
+        return userRepo.findByTipoUsuario(role);
     }
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Entrar – Assistente de Português</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="mobile-frame">
+  <div class="screen">
+    <div class="hero-card fade-up">
+      <a th:href="@{/}" class="back-btn">← Voltar</a>
+      <h2 style="font-size:24px;font-weight:800">Como você vai entrar?</h2>
+
+      <div class="role-grid">
+        <a th:href="@{/login(role='professor')}" class="role-btn pop" style="background:var(--purple)">
+          <span class="emoji">👩‍🏫</span>
+          Professor
+        </a>
+        <a th:href="@{/login(role='aluno')}" class="role-btn pop" style="background:var(--blue)">
+          <span class="emoji">🧒</span>
+          Aluno
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

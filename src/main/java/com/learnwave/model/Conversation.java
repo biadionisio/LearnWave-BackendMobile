@@ -16,9 +16,11 @@ public class Conversation {
     private Long id;
 
     @ManyToOne
+    @JoinColumn(name = "professor_id")
     private User professor;
 
     @ManyToOne
+    @JoinColumn(name = "aluno_id")
     private User aluno;
 
     @OneToMany(mappedBy = "conversation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
